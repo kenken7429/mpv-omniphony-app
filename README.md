@@ -8,8 +8,11 @@
 一个承载完整本地定制的 mpv 播放器：
 
 - CM29 / Dolby Vision 创意调参（L2/L3/L5/L6/L8/L9/L10/L11/L254、ms_weight、六色向量）
+- CB1 专家三参数 tone shape（highlight / shadow / mid，默认中性）
+- Studio 输出色彩管理：目标色域 / 传递函数 / 色彩提示 + 4 预设（跟随片源、Mac 广色域屏、外接 HDR/LLDV、外接 SDR）
+- 动态色调映射响应（自动 / 固定 alpha，突变场景自适应加速跟随）
+- Studio 调参后端：曲线图、Simulate peak、Video Analyzer（亮度直方图 / 波形 / 高光阴影溢出统计 / 黑边自动排除）
 - 内置完整配置：25 个 Lua 脚本、script-opts、字体、shader
-- Studio 调参后端（在 mpv 中按 `Ctrl+9` 打开）
 - liborender 空间音频 + Dolby/DTS/IAMF 三座桥接库
 - BD-J / ISO / BDMV 播放支持（内置 libbluray 与 JRE）
 - MoltenVK / Vulkan-on-Metal，自包含，无需 Homebrew
@@ -33,7 +36,7 @@
    xattr -dr com.apple.quarantine /Applications/mpv-omniphony.app
    ```
    app 为 ad-hoc 签名，未做 Apple 公证。
-3. 需要设为默认播放器时，双击发布物料包里的 `set-file-associations.command`；
+3. 需要设为默认播放器时，双击发布包里的 `set-file-associations.command`（自动查找 app，无需改路径）；
    或在 Finder 右键文件 → 打开方式 → 选 `mpv-omniphony`，点“全部更改”。
 
 ## 使用
